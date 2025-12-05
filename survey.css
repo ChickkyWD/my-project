@@ -1,0 +1,464 @@
+
+      :root {
+        --brown-dark: #4b2e1f;
+        --brown: #6f482f;
+        --orange: #b45f06;
+        --gold: #d6a756;
+        --bg: #fdf7f0;
+        --card: #fff7ed;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        font-family: "Tahoma", "Sarabun", sans-serif;
+        background: var(--bg);
+        color: var(--brown-dark);
+        margin: 0;
+        padding: 24px;
+      }
+      header p {
+        text-align: left;
+        margin-bottom: 16px;
+      }
+      header h1 {
+        text-align: center;
+        margin-bottom: 16px;
+        margin: 6px 0;
+        color: var(--orange);
+        font-size: 24px;
+      }
+      header h3 {
+        text-align: center;
+        margin-bottom: 16px;
+        margin: 0;
+        color: var(--brown);
+        font-size: 16px;
+        font-weight: 600;
+      }
+      form.container {
+        max-width: 1100px;
+        margin: 0 auto 40px;
+        background: var(--card);
+        border: 2px solid var(--gold);
+        border-radius: 12px;
+        padding: 22px;
+        box-shadow:     0 4px 8px rgba(25, 10, 2, 0.08),
+    0 8px 20px rgba(250, 22, 22, 0.12);;
+      }
+
+      .section {
+      background: var(--card);
+      border: 1px solid var(--gold);
+      border-radius: 12px;
+      padding: 22px;
+      margin-bottom: 26px;
+      box-shadow: 0 4px 12px rgba(107, 70, 30, 0.08);
+      }
+    .section h3 {
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--gold);
+    }
+   
+      .section h4 {
+        text-align: center;
+        color: var(--orange);
+        margin: 6px 0 10px;
+      }
+      p.lead {
+        text-align: center;
+        margin-top: 0;
+        color: var(--brown);
+      }
+      .small {
+        font-size: 13px;
+        color: #5a3d2e;
+        margin-bottom: 6px;
+      }
+      label.inline {
+        display: inline-flex;
+        gap: 6px;
+        align-items: center;
+        cursor: pointer;
+        margin: 4px 0;
+      }
+      input[type="text"],
+      textarea,
+      select {
+        border: 1px solid #c49a6c;
+        padding: 8px;
+        border-radius: 6px;
+        width: 100%;
+        font-size: 14px;
+      }
+      input[type="radio"] {
+        margin: 0 6px;
+        transform: scale(1.2);          /* ขยายใหญ่ขึ้น */
+        accent-color: var(--orange);    /* สีส้ม */
+        cursor: pointer;
+        transition: transform 0.2s ease, box-shadow 0.2s ease; /* smooth transition */
+        vertical-align: middle;
+      }
+
+      input[type="radio"]:hover {
+        transform: scale(1.3) translateY(-2px); /* ขยับขึ้นเล็กน้อยเวลาชี้ */
+        box-shadow: 0 2px 6px rgba(180, 95, 6, 0.2);
+      }
+
+      input[type="radio"]:active {
+        transform: scale(1.35) translateY(-4px); /* กระโดดเวลาคลิก */
+        box-shadow: 0 4px 10px rgba(180, 95, 6, 0.3);
+      }
+
+
+      option[disabled][selected] {
+      color: #c49a6c;      /* สีส้ม */
+      font-style: italic;  /* ตัวเอียง */
+}
+
+      textarea {
+        resize: vertical;
+        min-height: 100px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 10px;
+        font-size: 14px;
+      }
+      table th {
+        font-size: 16px;
+        font-weight: bold;
+        height: 50px;
+        background: var(--gold);
+        color: #632a09;
+        padding: 8px;
+        border: 1px solid #b3874d;
+        text-align: center;
+        font-weight: 600;
+        font-family: "Tahoma", "Sarabun", sans-serif;
+      }
+      table td {
+        border: 1px solid #e1c699;
+        padding: 8px;
+        vertical-align: middle;
+        font-family: "Tahoma", "Sarabun", sans-serif;
+      }
+      table td:first-child {
+        text-align: left;
+        padding-left: 12px;
+
+      }
+      table td:not(:first-child) {
+        text-align: center;
+      }
+        
+            /* table radio style */
+      table input[type="radio"] {
+          margin: 0 6px;
+          transform: scale(1.2);          /* ขยายใหญ่ขึ้น */
+          accent-color: var(--orange);    /* สีส้ม */
+          cursor: pointer;
+          transition: all 0.2s ease;      /* smooth transition */
+          vertical-align: middle;
+      }
+
+      table input[type="radio"]:hover {
+          transform: scale(1.3) translateY(-1px); /* ขยับเล็กน้อยเวลาชี้ */
+          box-shadow: 0 2px 6px rgba(180,95,6,0.2);
+      }
+
+
+
+      
+.course-header {
+  background-color: #ecd7b2;
+}
+      /* ส่วนเพิ่มเติมสำหรับตอนที่ 3 */
+.section {
+    margin-bottom: 26px;
+}
+
+.section h3 {
+    text-align: center;
+    color: var(--orange);
+    margin: 6px 0 10px;
+}
+      .checkbox-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 12px;
+    margin: 16px 0;
+    padding: 16px;
+    background: rgba(255, 247, 237, 0.5);
+    border-radius: 8px;
+    border: 1px solid #e9d6b8;
+      }
+      .checkbox-grid label {
+    display: flex;
+    align-items: center;
+    padding: 10px 12px;
+    background: #fffaf0;
+    border-radius: 8px;
+    border: 1px solid #e6cfa8;
+    transition: all 0.2s ease;
+    cursor: pointer;
+    font-weight: 400;
+    color: var(--brown-dark);
+    font-size: 14px;
+      }
+
+.checkbox-grid label:hover {
+    background: #fef4e3;
+    border-color: var(--orange);
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgba(180, 95, 6, 0.1);
+}
+
+.checkbox-grid input[type="checkbox"] {
+    margin-right: 10px;
+    transform: scale(1.2);
+    accent-color: var(--orange);
+    cursor: pointer;
+}
+
+/* สำหรับช่องกรอกอื่น ๆ */
+input[type="text"] {
+    width: 100%;
+    max-width: px;
+    padding: 10px 12px;
+    border: 1px solid #c49a6c;
+    border-radius: 6px;
+    font-size: 14px;
+    transition: all 0.2s ease;
+    background: white;
+    color: var(--brown-dark);
+    font-family: "Tahoma", "Sarabun", sans-serif;
+}
+
+input[type="text"]:focus {
+    outline: none;
+    border-color: var(--orange);
+    box-shadow: 0 0 0 3px rgba(180, 95, 6, 0.1);
+    background: #fffdf9;
+}
+
+input[type="text"]:disabled {
+    background: #f8f4ec;
+    color: #a08c7a;
+    cursor: not-allowed;
+    border-color: #e1d4c0;
+}
+
+input[type="text"]::placeholder {
+    color: #b8a897;
+    font-style: italic;
+}
+
+/* เส้นคั่นแบบประ */
+hr {
+    margin: 20px 0;
+    border: none;
+    border-top: 2px dashed var(--gold);
+}
+
+      .submit-btn {
+        display: block;
+        width: 260px;
+        margin: 14px auto 6px;
+        padding: 12px 18px;
+        font-size: 16px;
+        font-weight: 700;
+        color: #fff;
+        background: linear-gradient(45deg, var(--orange), var(--gold));
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        box-shadow: 0 6px 12px rgba(180, 95, 6, 0.14);
+        outline: none; 
+      }
+      .submit-btn:hover {
+        filter: brightness(0.95);
+        background: linear-gradient(45deg, #8b4513, #c79830);
+      }
+      .submit-btn:focus,
+      .submit-btn:active {
+          outline: none;
+          box-shadow: none;  
+          box-shadow: 0 6px 12px rgba(180, 95, 6, 0.14); /* ใช้เงาเดิมแทน */                /* ถ้ามีเงาเวลา focus */
+      }
+      .submit-btn:active {
+  transform: translateY(-1px);
+  filter: brightness(1);
+  box-shadow: 0 3px 6px rgba(180, 95, 6, 0.2);
+}
+      .thanks {
+        max-width: 900px;
+        margin: 30px auto;
+        background: #fff9f2;
+        border: 2px solid #f0d8b1;
+        padding: 22px;
+        border-radius: 12px;
+        text-align: center;
+        color: var(--brown-dark);
+        box-shadow: 0 6px 18px rgba(120, 70, 30, 0.08);
+      }
+      .thanks h3 {
+        color: var(--orange);
+        margin-top: 0;
+      }
+
+      textarea::placeholder {
+    font-style: italic; /* ทำตัวเอียง */
+    color:#b8a897;      /* สีส้ม */
+}
+/* Responsive Design สำหรับตอนที่ 3 */
+@media (max-width: 768px) {
+    .checkbox-grid {
+        grid-template-columns: 1fr;
+        gap: 8px;
+        padding: 12px;
+    }
+    
+    .checkbox-grid label {
+        padding: 8px 10px;
+    }
+}
+
+
+
+/* part 4*/
+.checkbox-columns {
+  column-count: 2; /* จำนวนคอลัมน์ */
+  column-gap: 30px; /* ระยะห่าง */
+}
+.checkbox-columns1 {
+  column-gap: 30px; /* ระยะห่าง */
+}
+
+.checkbox-columns1 label {
+  display: block;
+  margin-bottom: 5px;
+}
+.checkbox-columns label {
+  display: block;
+  margin-bottom: 5px;
+}
+#otherSpecify {
+  display: none; /* ซ่อนช่องกรอกตอนเริ่มต้น */
+  margin-top: 5px;
+  width: 90%;
+  padding: 5px;
+}
+#other-Specify {
+  display: none; /* ซ่อนช่องกรอกตอนเริ่มต้น */
+  margin-top: 5px;
+  width: 90%;
+  padding: 5px;
+}
+.otherInput {
+  display: none;
+}
+.checkbox-columns {
+  column-count: 2;
+  column-gap: 30px;
+}
+
+.checkbox-columns label {
+  display: block;
+  margin-bottom: 10px;
+}
+
+/* กล่องอื่นๆ */
+.other-option {
+  display: block;
+  margin-bottom: 10px;
+}
+
+/* ช่องกรอกอื่นๆ ซ่อนตอนเริ่ม */
+.other-option .otherInput {
+  display: none;
+  margin-top: 5px;
+  width: 90%;
+  padding: 5px;
+}
+
+
+.table-wrapper {
+  overflow-x: auto; /* scroll แนวนอนถ้าจอกว้างไม่พอ */
+  -webkit-overflow-scrolling: touch; /* smooth scroll บนมือถือ */
+}
+
+.table-wrapper table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table-wrapper th, 
+.table-wrapper td {
+  padding: 8px;
+  font-size: 14px;
+}
+
+@media screen and (max-width: 600px) {
+  .checkbox-columns,
+  .table-wrapper th, 
+  .table-wrapper td {
+    font-size: 12px;
+    padding: 6px;
+  }
+}
+
+/* ===== จังหวัด (input + datalist) ===== */
+/* ===== สไตล์ช่องกรอกจังหวัด ===== */
+input[list="provinceList"] {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #c49a6c;
+  border-radius: 6px;
+  background: #ffffff;
+  color: var(--brown-dark);
+  font-size: 14px;
+  font-family: "Tahoma", "Sarabun", sans-serif;
+  transition: all 0.2s ease;
+  margin-top: 6px;
+}
+
+input[list="provinceList"]:focus {
+  outline: none;
+  border-color: var(--orange);
+  box-shadow: 0 0 0 3px rgba(180, 95, 6, 0.1);
+  background: #fffaf3;
+}
+
+input[list="provinceList"]::placeholder {
+  color: #b8a897;
+  font-style: italic;
+}
+
+/* สำหรับมือถือ (≤ 480px) */
+@media (max-width: 480px) {
+  .container {
+    padding: 15px;
+  }
+  header h1 {
+    font-size: 1.2rem;
+  }
+  header h3 {
+    font-size: 0.9rem;
+  }
+  header p {
+    font-size: 0.9rem;
+  }
+  th, td {
+    font-size: 0.8rem;
+    padding: 6px;
+  }
+  .checkbox-grid {
+    grid-template-columns: 1fr;
+  }
+  .submit-btn {
+    width: 100%;
+    font-size: 1rem;
+  }
+}

@@ -1,0 +1,519 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>แบบสอบถามผู้ประกอบการ</title>
+<link rel="stylesheet" href="survey.css">
+</head>
+<body>
+
+<form id="surveyForm" class="container" action="entPost.php" accept-charset="UTF-8" method="POST">
+<header>
+<h1>แบบสอบถามความพึงพอใจของผู้มีส่วนได้ส่วนเสีย</h1>
+    <h3>ที่มีส่วนต่อการพัฒนาคุณภาพหลักสูตรวิศวกรรมคอมพิวเตอร์</h3>
+<p>
+    <b>คำชี้แจง:</b><br>
+    แบบสอบถามนี้จัดทำขึ้นเพื่อประเมินความพึงพอใจของผู้มีส่วนได้ส่วนเสียต่อการพัฒนาคุณภาพของหลักสูตร
+    วิศวกรรมคอมพิวเตอร์ ข้อมูลที่ได้จะถูกนำไปใช้เพื่อปรับปรุงและพัฒนาหลักสูตรให้มีคุณภาพยิ่งขึ้น
+    กรุณาตอบคำถามตามความเป็นจริง
+  </p>
+</header>
+
+<!-- ข้อมูลส่วนตัว -->
+<div class="section">
+<h3>ตอนที่ 1 ข้อมูลทั่วไปของผู้ตอบแบบสอบถาม</h3>
+<div style="margin-top: 12px">
+<div style="margin-top: 12px">
+<div>1. เพศ:</div>
+  <label><input type="radio" name="entGender" value="ชาย" required> ชาย</label>
+  <label><input type="radio" name="entGender" value="หญิง" required> หญิง</label>
+  <label><input type="radio" name="entGender" value="เพศทางเลือก" required> เพศทางเลือก</label>
+</div>
+</div>
+<div style="margin-top: 12px;">
+  <div for="entAgeGroup">2. ช่วงอายุ:</div>
+  <select id="entAgeGroup" name="entAgeGroup" required class="styled-select">
+    <option value="" disabled selected>-- กรุณาเลือกช่วงอายุ --</option>
+    <option value="ต่ำกว่า 21 ปี">ต่ำกว่า 21 ปี</option>
+    <option value="21-30 ปี">21-30 ปี</option>
+    <option value="31-40 ปี">31-40 ปี</option>
+    <option value="41-50 ปี">41-50 ปี</option>
+    <option value="51-60 ปี">51-60 ปี</option>
+    <option value="มากกว่า 60 ปี">มากกว่า 60 ปี</option>
+  </select>
+</div>
+
+
+<div style="margin-top: 12px"></div>
+<div>3. ระดับการศึกษา:
+    <select name="entEdu" required>
+        <option value=""disabled selected>--เลือก--</option>
+        <option value="ต่ำกว่าระดับปริญญาตรี">ต่ำกว่าระดับปริญญาตรี</option>
+        <option value="ปริญญาตรี">ปริญญาตรี</option>
+        <option value="ปริญญาโท">ปริญญาโท</option>
+        <option value="ปริญญาเอก">ปริญญาเอก</option>
+    </select>
+</div>
+<div style="margin-top: 12px"></div>
+<div>4. อาชีพ:
+      <select name="entWorkType" id="entWorkType">
+        <option value=""disabled selected class="placeholder">-- เลือก --</option>
+        <option value="เจ้าของธุรกิจ/ธุรกิจส่วนตัว">เจ้าของธุรกิจ/ธุรกิจส่วนตัว</option>
+        <option value="รับราชการ/พนักงานราชการ">รับราชการ/พนักงานราชการ</option>
+        <option value="พนักงานบริษัทเอกชน">พนักงานบริษัทเอกชน</option>
+        <option value="พนักงานรัฐวิสาหกิจ">พนักงานรัฐวิสาหกิจ</option>
+        <option value="อาชีพอื่นๆ(โปรดระบุ)">อาชีพอื่นๆ (โปรดระบุ)</option>
+      </select>
+    </div>
+    <!-- ระบุอาชีพอื่นๆ (ซ่อนตอนเริ่มต้น) -->
+    <div id="otherJobSection" style="display:none; margin-top:5px;">
+    <label>ระบุอาชีพอื่นๆ: 
+        <input type="text" name="entWorkStatus_Other" placeholder="โปรดระบุอาชีพ">
+    </label>
+    </div>
+<div style="margin-top: 12px"></div>
+    <!-- ตำแหน่งงาน -->
+    <div>5. ตำแหน่งงาน:
+      <input type="text" name="entWposition" placeholder="เช่น วิศวกร, โปรแกรมเมอร์, ผู้จัดการ ฯลฯ">
+    </div>
+</div>
+
+<script>
+document.getElementById('entWorkType').addEventListener('change', function() {
+    var otherJobSection = document.getElementById('otherJobSection');
+    var otherInput = document.querySelector('[name="entWorkStatus_Other"]');
+    
+    if (this.value === 'อาชีพอื่นๆ(โปรดระบุ)') {
+        otherJobSection.style.display = 'block';
+        otherInput.required = true; // บังคับกรอก
+    } else {
+        otherJobSection.style.display = 'none';
+        otherInput.required = false;
+        otherInput.value = ''; // ล้างค่าเก่า
+    }
+});
+
+</script>
+
+
+<!--ตอนที่ 2-->
+<div class="section">
+    <h3>ตอนที่ 2 ลักษณะของนักศึกษา</h3>
+
+    <!-- 2.1 จุดเด่น -->
+    <div>
+        <div>1. จุดเด่นของนักศึกษาหลักสูตรวิศวกรรมคอมพิวเตอร์ (ตอบได้มากกว่า 1 ข้อ)</div>
+        <div style="margin-top: 12px"></div>
+        <div class="checkbox-grid">
+        <div>
+        <label><input type="checkbox" id="P2_11" name="P2_11" value="1"/>
+                 ทักษะด้านวิชาชีพ</label>
+        </div>
+        <div>
+        <label><input type="checkbox" id="P2_12" name="P2_12" value="2"/>
+                ทักษะด้านการปฏิบัติ</label>
+        </div>
+<div>
+                    <label><input type="checkbox" id="P2_13" name="P2_13" value="3"/>
+                ทักษะการสื่อสาร</label>
+            </div>
+            <div>
+                <label><input type="checkbox" id="P2_14" name="P2_14" value="4"/>
+                ความสามารถในการทํางานร่วมกับผู้อื่น</label>
+            </div>
+            <div>
+                <label><input type="checkbox" id="P2_15" name="P2_15" value="5"/>
+                ความสามารถในการพัฒนาตนเอง</label>
+            </div>
+            <div>
+                <label><input type="checkbox" id="P2_16" name="P2_16" value="6"/>
+                มีวินัย ตรงต่อเวลา และความรับผิดชอบ</label>
+            </div>
+            <div>
+                <label><input type="checkbox" id="P2_17" name="P2_17" value="7"/>
+                ความรู้ทางทฤษฎี</label>
+            </div>
+            <div>
+                <label><input type="checkbox" id="P2_18" name="P2_18" value="8"/>
+                ทักษะด้านเทคโนโลยีสารสนเทศ</label>
+            </div>
+            <div>
+                <label><input type="checkbox" id="P2_19" name="P2_19" value="9"/>
+                ความสามารถในการคิดวิเคราะห์</label>
+            </div>
+            <div>
+                <label><input type="checkbox" id="P2_110" name="P2_110" value="10"/>
+                ความสามารถในการบริหารจัดการ</label>
+            </div>
+            <div>
+                <label><input type="checkbox" id="P2_111" name="P2_111" value="11"/>
+                มีคุณธรรม จริยธรรม ซื่อสัตย์สุจริต</label>
+            </div>
+            <div>
+                <label><input type="checkbox" id="P2_112" name="P2_112" value="12"/>
+                ขยัน อดทน</label>
+            </div>
+            <div>
+                <label><input type="checkbox" id="P2_113" name="P2_113" value="13" class="other-checkbox"/>
+                อื่นๆ (โปรดระบุ)</label>
+            </div>
+        
+<div id="P2_114" class="other-specify" style="display:none;">
+    
+        <input type="text" id="P2_114" name="P2_114" placeholder="โปรดระบุจุดเด่นอื่นๆ"/>
+</div>    
+</div>
+</div>
+
+<script>
+const checkboxP4 = document.getElementById('P2_113');
+const otherInputDiv = document.getElementById('P2_114');
+
+checkboxP4.addEventListener('change', function() {
+    if (this.checked) {
+        otherInputDiv.style.display = 'block'; // แสดง input
+        otherInputDiv.querySelector('input').focus(); // โฟกัสที่ช่องกรอก
+        otherInputDiv.querySelector('input').required = true; // ทำให้ required
+    } else {
+        otherInputDiv.style.display = 'none'; // ซ่อน input
+        const input = otherInputDiv.querySelector('input');
+        input.value = ''; // ล้างค่า
+        input.required = false; // ไม่ต้องกรอกแล้ว
+    }
+});
+</script>
+
+
+    <!-- 2.2 จุดที่ควรปรับปรุง -->
+    <div>
+        <div>2. จุดที่ควรปรับปรุงของนักศึกษาหลักสูตรวิศวกรรมคอมพิวเตอร์ (ตอบได้มากกว่า 1 ข้อ)</div>
+    <div>
+        <div style="margin-top: 12px"></div>
+        <div class="checkbox-grid">
+        <div>
+        <label><input type="checkbox" id="P2_21" name="P2_21" value="1"/>
+                 ทักษะด้านวิชาชีพ</label>
+        </div>
+        <div>
+        <label><input type="checkbox" id="P2_22" name="P2_22" value="2"/>
+                ทักษะด้านการปฏิบัติ</label>
+        </div>
+<div>
+                    <label><input type="checkbox" id="P2_23" name="P2_23" value="3"/>
+                ทักษะการสื่อสาร</label>
+            </div>
+            <div>
+                <label><input type="checkbox" id="P2_24" name="P2_24" value="4"/>
+                ความสามารถในการทํางานร่วมกับผู้อื่น</label>
+            </div>
+            <div>
+                <label><input type="checkbox" id="P2_25" name="P2_25" value="5"/>
+                ความสามารถในการพัฒนาตนเอง</label>
+            </div>
+            <div>
+                <label><input type="checkbox" id="P2_26" name="P2_26" value="6"/>
+                มีวินัย ตรงต่อเวลา และความรับผิดชอบ</label>
+            </div>
+            <div>
+                <label><input type="checkbox" id="P2_27" name="P2_27" value="7"/>
+                ความรู้ทางทฤษฎี</label>
+            </div>
+            <div>
+                <label><input type="checkbox" id="P2_28" name="P2_28" value="8"/>
+                ทักษะด้านเทคโนโลยีสารสนเทศ</label>
+            </div>
+            <div>
+                <label><input type="checkbox" id="P2_29" name="P2_29" value="9"/>
+                ความสามารถในการคิดวิเคราะห์</label>
+            </div>
+            <div>
+                <label><input type="checkbox" id="P2_210" name="P2_210" value="10"/>
+                ความสามารถในการบริหารจัดการ</label>
+            </div>
+            <div>
+                <label><input type="checkbox" id="P2_211" name="P2_211" value="11"/>
+                มีคุณธรรม จริยธรรม ซื่อสัตย์สุจริต</label>
+            </div>
+            <div>
+                <label><input type="checkbox" id="P2_212" name="P2_212" value="12"/>
+                ขยัน อดทน</label>
+            </div>
+            <div>
+                <label><input type="checkbox" id="P2_213" name="P2_213" value="13" class="other-checkbox"/>
+                อื่นๆ (โปรดระบุ)</label>
+            </div>
+        
+<div id="otherSpecify2" class="other-specify" style="display:none;">
+        <input type="text" id="P2_214" name="P2_214" placeholder="โปรดระบุจุดเด่นอื่นๆ"/>
+</div></div>
+</div>
+</div>
+</div>
+<script>
+
+const checkbox2 = document.getElementById('P2_213');  // ถูกต้อง
+const otherInputDiv2 = document.getElementById('otherSpecify2');  // ถูกต้อง
+
+
+// ตรวจสอบเมื่อ checkbox เปลี่ยนสถานะ
+checkbox2.addEventListener('change', function() {
+  if (this.checked) {
+    otherInputDiv2.style.display = 'block';
+    otherInputDiv2.querySelector('input').focus(); // โฟกัสที่ input
+    otherInputDiv2.querySelector('input').required = true; // ทำให้ required
+  } else {
+    otherInputDiv2.style.display = 'none';
+    const input = otherInputDiv2.querySelector('input');
+    input.value = '';      // ล้างค่า
+    input.required = false; // ไม่ต้องกรอกแล้ว
+  }
+});
+
+</script>
+
+
+
+<!-- ส่วนที่ 3 -->
+<div class="section">
+ <div style="margin-top: 12px"></div>   
+<h3>ตอนที่ 3 ความคิดเห็นเกี่ยวกับหลักสูตร</h3>
+
+<h4>เนิ้อหาของหลักสูตร</h4>
+<div style="margin-top: 12px"></div>
+<table border="1" cellpadding="5" cellspacing="0">
+        <tr>
+            <th rowspan="2">หัวข้อ</th>
+            <th colspan="5">ระดับความคิดเห็น</th>
+        </tr>
+        <tr>
+            <th>มากที่สุด</th>
+            <th>มาก</th>
+            <th>ปานกลาง</th>
+            <th>น้อย</th>
+            <th>น้อยที่สุด</th>
+        </tr>
+
+        <tr>
+            <td>ความทันสมัยของเนื้อหารายวิชา</td>
+            <td><input type="radio" name="P3_11" value="มากที่สุด" required></td>
+            <td><input type="radio" name="P3_11" value="มาก" required></td>
+            <td><input type="radio" name="P3_11" value="ปานกลาง" required></td>
+            <td><input type="radio" name="P3_11" value="น้อย" required></td>
+            <td><input type="radio" name="P3_11" value="น้อยที่สุด" required></td>
+        </tr>
+
+        <tr>
+            <td>เนื้อหาวิชาที่เรียนตรงกับความต้องการของตลาดแรงงาน</td>
+            <td><input type="radio" name="P3_12" value="มากที่สุด" required></td>
+            <td><input type="radio" name="P3_12" value="มาก" required></td>
+            <td><input type="radio" name="P3_12" value="ปานกลาง" required></td>
+            <td><input type="radio" name="P3_12" value="น้อย" required></td>
+            <td><input type="radio" name="P3_12" value="น้อยที่สุด" required></td>
+        </tr>
+
+        <tr>
+            <td>การบูรณาการความรู้ทางทฤษฎีและปฏิบัติ</td>
+            <td><input type="radio" name="P3_13" value="มากที่สุด" required></td>
+            <td><input type="radio" name="P3_13" value="มาก" required></td>
+            <td><input type="radio" name="P3_13" value="ปานกลาง" required></td>
+            <td><input type="radio" name="P3_13" value="น้อย" required></td>
+            <td><input type="radio" name="P3_13" value="น้อยที่สุด" required></td>
+        </tr>
+
+        <tr>
+            <td>ความทันสมัยของเทคโนโลยีและเครื่องมือที่ใช้ในการเรียนการสอน</td>
+            <td><input type="radio" name="P3_14" value="มากที่สุด" required></td>
+            <td><input type="radio" name="P3_14" value="มาก" required></td>
+            <td><input type="radio" name="P3_14" value="ปานกลาง" required></td>
+            <td><input type="radio" name="P3_14" value="น้อย" required></td>
+            <td><input type="radio" name="P3_14" value="น้อยที่สุด" required></td>
+        </tr>
+
+<div style="margin-top: 12px"></div>
+<table border="1" cellpadding="5" cellspacing="0">
+    <h4>ผลลัพธ์ของหลักสูตร</h4>
+        <tr>
+            <th rowspan="2">หัวข้อ</th>
+            <th colspan="5">ระดับความคิดเห็น</th>
+        </tr>
+        <tr>
+            <th>มากที่สุด</th>
+            <th>มาก</th>
+            <th>ปานกลาง</th>
+            <th>น้อย</th>
+            <th>น้อยที่สุด</th>
+        </tr>
+
+
+        <tr>
+            <td>นักศึกษามีความรู้ความสามารถตรงตามมาตรฐานวิชาชีพ</td>
+            <td><input type="radio" name="P3_21" value="มากที่สุด" required></td>
+            <td><input type="radio" name="P3_21" value="มาก" required></td>
+            <td><input type="radio" name="P3_21" value="ปานกลาง" required></td>
+            <td><input type="radio" name="P3_21" value="น้อย" required></td>
+            <td><input type="radio" name="P3_21" value="น้อยที่สุด" required></td>
+        </tr>
+
+        <tr>
+            <td>นักศึกษาสามารถนำความรู้ไปประยุกต์ใช้ในการทำงานได้จริง</td>
+            <td><input type="radio" name="P3_22" value="มากที่สุด" required></td>
+            <td><input type="radio" name="P3_22" value="มาก" required></td>
+            <td><input type="radio" name="P3_22" value="ปานกลาง" required></td>
+            <td><input type="radio" name="P3_22" value="น้อย" required></td>
+            <td><input type="radio" name="P3_22" value="น้อยที่สุด" required></td>
+        </tr>
+
+    </table>
+</div>
+
+
+<!-- ส่วนที่ 4 -->
+
+<div class="section">
+<h3>ตอนที่ 4 ความต้องการของผู้มีส่วนได้ส่วนเสีย (Stakeholders) ที่มีต่อการพัฒนาคุณภาพหลักสูตร</h3>
+<div>1. ท่านคิดว่านักศึกษาที่จบหลักสูตรวิศวกรรมศาสตรบัณฑิต สาขาวิชาวิศวกรรมคอมพิวเตอร์ ควรมีทักษะSoft skills ในเรื่องใดบ้าง (ตอบได้มากกว่า 1 ข้อ)</div>
+<div class="checkbox-grid">
+  <label><input type="checkbox" name="P4_11"> ทักษะการสื่อสาร </label>
+  <label><input type="checkbox" name="P4_12"> ความเป็นผู้นำ</label>
+  <label><input type="checkbox" name="P4_13"> ความกล้าแสดงออก</label>
+  <label><input type="checkbox" name="P4_14"> การทำงานเป็นทีม</label>
+  <label><input type="checkbox" name="P4_15"> ทักษะการเรียนรู้ด้วยตนเอง</label>
+  <label><input type="checkbox" name="P4_16"> ทักษะการแก้ปัญหา </label>
+  <label><input type="checkbox" name="P4_17"> ทักษะการวางแผนและจัดการเวลา</label>
+  <label><input type="checkbox" name="P4_18"> ทักษะการเขียนรายงาน</label>
+  <label><input type="checkbox" id="P4_19" name="P4_19"> อื่นๆ (โปรดระบุ)
+</label>  
+  
+  <!-- กล่องข้อความแยกออกมา -->
+  <div id="otherTextContainer">
+    <input type="text" id="P4_110" name="P4_110" class="otherInput" placeholder="ระบุอื่นๆ" style="display:none;">
+</div>
+</div>
+</div>
+<script>
+const otherCheckbox = document.getElementById('P4_19');
+const otherInput = document.getElementById('P4_110');
+
+window.addEventListener('DOMContentLoaded', () => {
+  otherInputContainer.style.display = otherCheckbox.checked ? 'block' : 'none';
+  otherInput.required = otherCheckbox.checked; // required แค่ตอน checkbox checked
+});
+
+otherCheckbox.addEventListener('change', function() {
+    if (this.checked) {
+        otherInput.style.display = 'block'; // แสดง input
+        otherInput.querySelector('input').focus(); // โฟกัสที่ช่องกรอก
+        otherInput.querySelector('input').required = true; // ทำให้ required
+    } else {
+        otherInput.style.display = 'none'; // ซ่อน input
+        const input = otherInput.querySelector('input');
+        input.value = ''; // ล้างค่า
+        input.required = false; // ไม่ต้องกรอกแล้ว
+    }
+});
+
+</script>
+
+<div>2. ท่านคิดว่านักศึกษาที่จบหลักสูตรวิศวกรรมศาสตรบัณฑิต สาขาวิชาวิศวกรรมคอมพิวเตอร์ ควรมีความรู้ (Knowledge) เรื่องใดบ้าง (ตอบได้มากกว่า 1 ข้อ) </div>
+<div class="checkbox-grid">
+<div class="checkbox-columns1">
+    
+  <label><input type="checkbox" name="P4_21"> สถาปัตยกรรมคอมพิวเตอร์ (Computer Architecture)</label>
+  <label><input type="checkbox" name="P4_22"> ระบบปฏิบัติการ (Operating Systems)</label>
+  <label><input type="checkbox" name="P4_23"> การพัฒนาซอฟต์แวร์ (Software Development)</label>
+  <label><input type="checkbox" name="P4_24"> ระบบฐานข้อมูล (Database Systems)</label>
+  <label><input type="checkbox" name="P4_25"> เครือข่ายคอมพิวเตอร์ (Computer Networks)</label>
+  <label><input type="checkbox" name="P4_26"> ความปลอดภัยทางไซเบอร์ (Cybersecurity) </label>
+  <label><input type="checkbox" name="P4_27"> การเรียนรู้ของเครื่องและปัญญาประดิษฐ์ (Machine Learning and Artificial Intelligence)</label>
+  <label><input type="checkbox" name="P4_28"> ระบบฝังตัว (Embedded Systems)</label>
+  <label><input type="checkbox" name="P4_29"> ทฤษฎีข้อมูลและการประมวลผลสัญญาณ (Information Theory and Signal Processing)</label>
+  <label><input type="checkbox" name="P4_210"> คณิตศาสตร์และสถิติ (Mathematics and Statistics)</label>
+  <label><input type="checkbox" name="P4_211"> หลักการวิศวกรรม (Engineering Principles)</label>
+  <label><input type="checkbox" name="P4_212"> การประมวลผลบนระบบคลาวด์ (Cloud Computing)</label>
+  <label><input type="checkbox" id="P4_213" name="P4_213"> อื่นๆ (โปรดระบุ)
+</label> 
+  <!-- กล่องข้อความแยกออกมา -->
+  <div id="otherTextContainer">
+    <input type="text" id="P4_214" name="P4_214" class="otherInput1" placeholder="ระบุอื่นๆ" style="display:none;">
+  </div>
+</div>
+</div>
+</div>
+<script>
+const otherCheckbox1 = document.getElementById('P4_213');
+const otherInput1 = document.getElementById('P4_214');
+
+window.addEventListener('DOMContentLoaded', () => {
+  otherInput1.style.display = otherCheckbox1.checked ? 'block' : 'none';
+});
+
+otherCheckbox1.addEventListener('change', function() {
+  if (this.checked) {
+    otherInput1.style.display = 'block';
+    otherInput.required = true; // บังคับกรอก
+    otherInput1.focus();
+  } else {
+    otherInput1.style.display = 'none';
+    otherInput.required = false;
+    otherInput1.value = '';
+  }
+});
+</script>
+
+</div>
+<!-- ข้อเสนอแนะ -->
+
+<div class="section">
+<h3>ตอนที่ 5 ข้อคิดเห็นหรือข้อเสนอแนะเพิ่มเติม</h3>
+<textarea name="ent_suggestion" rows="4"
+          placeholder="โปรดพิมพ์ข้อคิดเห็นหรือข้อเสนอแนะเพิ่มเติมที่นี่..."
+
+></textarea>
+</div>
+     <!-- ฟอร์มของคุณ -->
+<form id="surveyForm">
+  <!-- ฟิลด์ต่าง ๆ ของฟอร์ม -->
+  <button class="submit-btn" type="submit">ส่งแบบสอบถาม</button>
+</form>
+
+<script>
+function toggleJobType(enable) {
+    const jobOptions = document.querySelectorAll(
+      'input[name="job_type"], input[name="job_type_other"]'
+    );
+    jobOptions.forEach((el) => {
+      el.disabled = !enable;
+      if (!enable) {
+        if (el.type === "radio") el.checked = false;
+        if (el.type === "text") el.value = "";
+      }
+    });
+}
+
+function handleSubmit(e) {
+    e.preventDefault();
+    const formData = new FormData(document.getElementById('surveyForm'));
+    
+    fetch('aluPost.php', {
+        method: 'POST',
+        body: formData
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+
+            window.location.href = "window.html";
+        } else {
+            alert('เกิดข้อผิดพลาด: ' + data.message);
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        alert('เกิดข้อผิดพลาดในการส่งข้อมูล');
+    });
+}
+</script>
+</form>
+</body>
+</html>

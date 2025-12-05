@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>แบบสอบถามความพึงพอใจของศิษย์เก่า - วิศวกรรมคอมพิวเตอร์</title>
+    <link rel="stylesheet" href="survey.css">
+<style>
+  @media (max-width: 480px) {
+  table {
+    font-size: 0.6rem; 
+  }
+  table th, table td {
+    padding: 2px 2px; 
+  }
+}
+</style>
+  </head>
+  <body>
+
+<form id="surveyForm" class="container" action="aluPost.php" method="POST">
+
+    <header>
+      <h1>แบบสอบถามความพึงพอใจของผู้มีส่วนได้ส่วนเสีย</h1>
+      <h3>ที่มีต่อการพัฒนาคุณภาพหลักสูตรวิศวกรรมคอมพิวเตอร์</h3>
+      <p>
+        <b>คำชี้แจง: </b><br>
+        แบบสอบถามนี้จัดทำขึ้นเพื่อประเมินความพึงพอใจของผู้มีส่วนได้ส่วนเสียต่อการพัฒนาคุณภาพของหลักสูตร
+        วิศวกรรมคอมพิวเตอร์ข้อมูลที่ได้จะถูกนำไปใช้เพื่อปรับปรุงและพัฒนาหลักสูตรให้มีคุณภาพยิ่งขึ้น
+        กรุณาตอบคำถามตามความเป็นจริง
+      </p>
+    </header>
+
+      <!-- ตอนที่ 1 -->
+      <div class="section">
+        <h3>ตอนที่ 1: ข้อมูลทั่วไปของผู้ตอบแบบสอบถาม</h3>
+        <div style="margin-top: 12px">
+          <div>1. เพศ</div>
+          <label class="inline"
+            ><input type="radio" name="gender" value="ชาย" required/> ชาย</label
+          >
+          <label class="inline"
+            ><input type="radio" name="gender" value="หญิง" /> หญิง</label
+          >
+          <label class="inline"
+            ><input type="radio" name="gender" value="เพศทางเลือก" />
+            เพศทางเลือก</label
+          >
+        </div>
+        <div style="margin-top: 12px">
+          <div>2. ช่วงอายุ</div>
+          <select name="age_range"required>
+            <option value=""disabled selected>-- โปรดเลือก --</option>
+            <option value="น้อยกว่า หรือเท่ากับ 25 ปี">
+              น้อยกว่า หรือเท่ากับ 25 ปี
+            </option>
+            <option value="25-30 ปี">25 - 30 ปี</option>
+            <option value="31-35 ปี">31 - 35 ปี</option>
+            <option value="มากกว่า 35 ปี">มากกว่า 35 ปี</option>
+          </select>
+        </div>
+        <div style="margin-top: 12px">
+          <div>3. การทำงานในปัจจุบัน</div>
+          <label class="inline"
+            ><input
+              type="radio"
+              name="employment_status"
+              value="ว่างงาน"
+              onclick="toggleJobType(false)"
+            required/>
+            ว่างงาน</label
+          >
+          <label class="inline"
+            ><input
+              type="radio"
+              name="employment_status"
+              value="ทำงาน"
+              onclick="toggleJobType(true)"
+            />
+            ทำงาน</label
+          >
+          <label class="inline"
+            ><input
+              type="radio"
+              name="employment_status"
+              value="ศึกษาต่อในระดับที่สูงขึ้น"
+              onclick="toggleJobType(false)"
+            />
+            ศึกษาต่อในระดับที่สูงขึ้น</label
+          >
+        </div>
+
+      <div style="margin-top: 12px">
+      <div>ประเภทงาน (หากเลือก "ทำงาน")</div>
+      <label class="inline">
+        <input type="radio" name="job_type" value="เจ้าของธุรกิจ/ธุรกิจส่วนตัว" disabled required/>
+        เจ้าของธุรกิจ/ธุรกิจส่วนตัว
+      </label>
+      <label class="inline">
+        <input type="radio" name="job_type" value="รับราชการ/พนักงานราชการ" disabled/>
+        รับราชการ/พนักงานราชการ
+      </label>
+      <label class="inline">
+        <input type="radio" name="job_type" value="พนักงานบริษัทเอกชน" disabled/>
+        พนักงานบริษัทเอกชน
+      </label>
+      <label class="inline">
+        <input type="radio" name="job_type" value="พนักงานรัฐวิสาหกิจ" disabled/>
+        พนักงานรัฐวิสาหกิจ
+      </label>
+
+<div>
+  <label class="inline">
+    <input type="radio" name="job_type" id="jobOther" value="อาชีพอื่นๆ(โปรดระบุ)" />
+    อาชีพอื่นๆ(โปรดระบุ)
+  </label>
+  <input
+    type="text"
+    id="jobOtherText"
+    name="job_type_other"
+    placeholder="ถ้าอื่น ๆ โปรดระบุ"
+    style="margin-top: 6px; display:none;"
+  />
+</div>
+        </div>
+      </div>
+<script>
+const jobOtherRadio = document.getElementById('jobOther');
+const jobOtherInput = document.getElementById('jobOtherText');
+
+const radios = document.querySelectorAll('input[name="job_type"]');
+radios.forEach(radio => {
+  radio.addEventListener('change', () => {
+    if(jobOtherRadio.checked){
+      jobOtherInput.style.display = 'block';
+      jobOtherInput.required = true;
+      jobOtherInput.focus();
+    } else {
+      jobOtherInput.style.display = 'none';
+      jobOtherInput.value = '';
+      jobOtherInput.required = false;
+    }
+  });
+});
+</script>
+
+
+ <div style="margin-top: 12px"></div>   
+
+      <!-- ตอนที่ 2 -->
+      <div class="section">
+        <h3>ตอนที่ 2: ความพึงพอใจต่อคุณภาพหลักสูตร</h3>
+         <h4>ด้านหลักสูตร</h4>
+        <table>
+          <tr>
+            <th rowspan="2">หัวข้อ</th>
+            <th colspan="5">ระดับความคิดเห็น</th>
+          </tr>
+          <tr>
+            <th>มากที่สุด</th>
+            <th>มาก</th>
+            <th>ปานกลาง</th>
+            <th>น้อย</th>
+            <th>น้อยที่สุด</th>
+          </tr>
+
+          <tr>
+            <td>ความทันสมัยของเนื้อหารายวิชา</td>
+            <td><input type="radio" name="curriculum1" value="5" required/></td>
+            <td><input type="radio" name="curriculum1" value="4" /></td>
+            <td><input type="radio" name="curriculum1" value="3" /></td>
+            <td><input type="radio" name="curriculum1" value="2" /></td>
+            <td><input type="radio" name="curriculum1" value="1" /></td>
+          </tr>
+          <tr>
+            <td>เนื้อหารายวิชาที่เรียนตรงกับความต้องการของตลาดแรงงาน</td>
+            <td><input type="radio" name="curriculum2" value="5" required/></td>
+            <td><input type="radio" name="curriculum2" value="4" /></td>
+            <td><input type="radio" name="curriculum2" value="3" /></td>
+            <td><input type="radio" name="curriculum2" value="2" /></td>
+            <td><input type="radio" name="curriculum2" value="1" /></td>
+          </tr>
+          <tr>
+            <td>โครงสร้างหลักสูตรสามารถศึกษาให้จบได้ภายในระยะเวลาที่กำหนด</td>
+            <td><input type="radio" name="curriculum3" value="5" required/></td>
+            <td><input type="radio" name="curriculum3" value="4" /></td>
+            <td><input type="radio" name="curriculum3" value="3" /></td>
+            <td><input type="radio" name="curriculum3" value="2" /></td>
+            <td><input type="radio" name="curriculum3" value="1" /></td>
+          </tr>
+          <tr>
+            <td>ความทันสมัยของเทคโนโลยีที่ใช้ในการเรียนการสอน</td>
+            <td><input type="radio" name="curriculum4" value="5" required/></td>
+            <td><input type="radio" name="curriculum4" value="4" /></td>
+            <td><input type="radio" name="curriculum4" value="3" /></td>
+            <td><input type="radio" name="curriculum4" value="2" /></td>
+            <td><input type="radio" name="curriculum4" value="1" /></td>
+          </tr>
+          <tr>
+            <td>เมื่อสำเร็จการศึกษาสามารถบูรณาการความรู้ทางทฤษฎีและปฏิบัติ</td>
+            <td><input type="radio" name="curriculum5" value="5" required/></td>
+            <td><input type="radio" name="curriculum5" value="4" /></td>
+            <td><input type="radio" name="curriculum5" value="3" /></td>
+            <td><input type="radio" name="curriculum5" value="2" /></td>
+            <td><input type="radio" name="curriculum5" value="1" /></td>
+          </tr>
+          <tr>
+            <td>
+              หลักสูตรมีส่วนช่วยพํฒนา/ขัดเกลาให้ท่านเป็นคนดี มีคุณธรรม มีวินัย
+              และมีความรับผิดชอบ
+            </td>
+            <td><input type="radio" name="curriculum6" value="5" required/></td>
+            <td><input type="radio" name="curriculum6" value="4" /></td>
+            <td><input type="radio" name="curriculum6" value="3" /></td>
+            <td><input type="radio" name="curriculum6" value="2" /></td>
+            <td><input type="radio" name="curriculum6" value="1" /></td>
+          </tr>
+          <tr>
+            <td>หลักสูตรยังเป็นที่ต้องการของตลาดแรงงาน</td>
+            <td><input type="radio" name="curriculum7" value="5" required/></td>
+            <td><input type="radio" name="curriculum7" value="4" /></td>
+            <td><input type="radio" name="curriculum7" value="3" /></td>
+            <td><input type="radio" name="curriculum7" value="2" /></td>
+            <td><input type="radio" name="curriculum7" value="1" /></td>
+          </tr>
+        </table>
+         <div style="margin-top: 12px"></div>   
+
+           <h4>ด้านอาจารย์ผู้สอน</h4>
+        <table>
+          <tr>
+            <th rowspan="2">หัวข้อ</th>
+            <th colspan="5">ระดับความคิดเห็น</th>
+          </tr>
+          <tr>
+            <th>มากที่สุด</th>
+            <th>มาก</th>
+            <th>ปานกลาง</th>
+            <th>น้อย</th>
+            <th>น้อยที่สุด</th>
+          </tr>
+          <tr>
+            <td>อาจารย์เน้นการเรียนการสอนที่ให้นักศีกษาได้ฝึกปฏิบัติงานจริง</td>
+            <td><input type="radio" name="teacher1" value="5" required/></td>
+            <td><input type="radio" name="teacher1" value="4" /></td>
+            <td><input type="radio" name="teacher1" value="3" /></td>
+            <td><input type="radio" name="teacher1" value="2" /></td>
+            <td><input type="radio" name="teacher1" value="1" /></td>
+          </tr>
+          <tr>
+            <td>
+              อาจารย์มีประสบการ ความรู้ในเนื้อหารายวิชาที่สอนเป็นอย่างดี
+              สามารถถ่ายทอดความรู้ให้แก่ผู้เรียน
+            </td>
+            <td><input type="radio" name="teacher2" value="5" required/></td>
+            <td><input type="radio" name="teacher2" value="4" /></td>
+            <td><input type="radio" name="teacher2" value="3" /></td>
+            <td><input type="radio" name="teacher2" value="2" /></td>
+            <td><input type="radio" name="teacher2" value="1" /></td>
+          </tr>
+          <tr>
+            <td>
+              มีจรรยาบรรณในวิชาชีพ และการมีบุคลิกภาพเป็นแบบอย่างแก่นักศึกษา
+            </td>
+            <td><input type="radio" name="teacher3" value="5" required/></td>
+            <td><input type="radio" name="teacher3" value="4" /></td>
+            <td><input type="radio" name="teacher3" value="3" /></td>
+            <td><input type="radio" name="teacher3" value="2" /></td>
+            <td><input type="radio" name="teacher3" value="1" /></td>
+          </tr>
+          <tr>
+            <td>
+              อาจารย์ให้คำปรีกษาด้านวิชาการและการพัฒนาบัณฑิตศึกษาได้อย่างเหมาะสม
+            </td>
+            <td><input type="radio" name="teacher4" value="5" required/></td>
+            <td><input type="radio" name="teacher4" value="4" /></td>
+            <td><input type="radio" name="teacher4" value="3" /></td>
+            <td><input type="radio" name="teacher4" value="2" /></td>
+            <td><input type="radio" name="teacher4" value="1" /></td>
+          </tr>
+          </table>
+           <div style="margin-top: 12px"></div>   
+
+          <h4>ด้านสภาพแวดล้อมการเรียนรู้</h4>
+        <table>
+          <tr>
+            <th rowspan="2">หัวข้อ</th>
+            <th colspan="5">ระดับความคิดเห็น</th>
+          </tr>
+          <tr>
+            <th>มากที่สุด</th>
+            <th>มาก</th>
+            <th>ปานกลาง</th>
+            <th>น้อย</th>
+            <th>น้อยที่สุด</th>
+          </tr>
+          <tr>
+            <td> ห้องเรียนมีอุปกรณ์เหมาะสม เอื้อต่อการเรียนรู้และเพียงพอต่อการเรียน</td>
+            <td><input type="radio" name="env1" value="5" required/></td>
+            <td><input type="radio" name="env1" value="4" /></td>
+            <td><input type="radio" name="env1" value="3" /></td>
+            <td><input type="radio" name="env1" value="2" /></td>
+            <td><input type="radio" name="env1" value="1" /></td>
+          </tr>
+          <tr>
+            <td>
+              ห้องปฏิบัติการมีอุปกรณ์เหมาะสม เอื้อต่อการเรียนรู้
+              และเพียงพอต่อการเรียน
+            </td>
+            <td><input type="radio" name="env2" value="5" required/></td>
+            <td><input type="radio" name="env2" value="4" /></td>
+            <td><input type="radio" name="env2" value="3" /></td>
+            <td><input type="radio" name="env2" value="2" /></td>
+            <td><input type="radio" name="env2" value="1" /></td>
+          </tr>
+          <tr>
+            <td>ระบบบริการสารสนเทศเหมาะสม เอื้อต่อการเรียนรู้</td>
+            <td><input type="radio" name="env3" value="5" required/></td>
+            <td><input type="radio" name="env3" value="4" /></td>
+            <td><input type="radio" name="env3" value="3" /></td>
+            <td><input type="radio" name="env3" value="2" /></td>
+            <td><input type="radio" name="env3" value="1" /></td>
+          </tr>
+        </table>
+      </div>
+        </div>
+      </div>
+
+      <!-- ตอนที่ 3 -->
+      <div class="section">
+        <h3>ตอนที่ 3: ทักษะเพิ่มเติมสำหรับหลักสูตร</h3>
+        <div>1. ท่านคิดว่าควรเพิ่มหรือเน้นทักษะด้านใดบ้าง เพื่อตอบสนองต่อความต้องการของหน่วยงาน/องค์กรหรือผู้ใช้บัณฑิต (ตอบได้มากกว่า 1 ข้อ)
+        <div class="checkbox-grid">
+          <label
+            ><input
+              type="checkbox"
+              name="skills1"
+              value="ทักษะภาษาต่างประเทศ"
+            />
+            ทักษะภาษาต่างประเทศ</label
+          >
+          <label
+            ><input type="checkbox" name="skills2" value="ความเป็นผู้นำ" />
+            ความเป็นผู้นำ</label
+          >
+          <label
+            ><input
+              type="checkbox"
+              name="skills3"
+              value="ทักษะการวิเคราะห์และแก้ปัญหา"
+            />
+            ทักษะการวิเคราะห์และแก้ปัญหา</label
+          >
+          <label
+            ><input
+              type="checkbox"
+              name="skills4"
+              value="การมีมนุษยสัมพันธ์/ทำงานเป็นทีม"
+            />
+            การมีมนุษยสัมพันธ์/ทำงานเป็นทีม</label
+          >
+        <label>
+          <input type="checkbox" id="skillsOther" name="skills5" value="อื่นๆ (โปรดระบุ)" />
+          อื่นๆ (โปรดระบุ)
+        </label>
+        <div style="margin-top: 8px">
+          <input type="text" id="skillsOtherText" name="skills6" placeholder="ถ้าอื่น ๆ โปรดระบุ" style="display:none;" />
+      </div>
+</div>
+</div>
+      
+
+<script>
+const skillsOtherCheckbox = document.getElementById('skillsOther');
+const skillsOtherInput = document.getElementById('skillsOtherText');
+
+// ฟังก์ชันซ่อน input
+function hideSkillsOther() {
+  skillsOtherInput.style.display = 'none';
+  skillsOtherInput.value = '';
+  skillsOtherInput.required = false;
+}
+
+// รีเซ็ตค่าเมื่อโหลดหน้า 
+window.addEventListener('pageshow', () => {
+  skillsOtherCheckbox.checked = false;
+  hideSkillsOther();
+});
+
+// แสดง input เมื่อเลือก checkbox
+skillsOtherCheckbox.addEventListener('change', () => {
+  if(skillsOtherCheckbox.checked){
+    skillsOtherInput.style.display = 'block';
+    skillsOtherInput.required = true;
+    skillsOtherInput.focus();
+  } else {
+    hideSkillsOther();
+  }
+});
+</script>
+
+        <hr
+          style="margin: 16px 0; border: none; border-top: 1px dashed #e6cfa8"
+        />
+        <div>
+         2. ท่านคิดว่านักศึกษาที่จบหลักสูตรวิศวกรรมศาสตรบัณฑิต สาขาวิชาวิศวกรรมคอมพิวเตอร์ ควรมีความรู้ (Knowledge) เรื่องใดบ้าง (ตอบได้มากกว่า 1 ข้อ)
+        </div>
+        <div class="checkbox-grid">
+          <label
+            ><input type="checkbox" name="knowledge1" value="knowledge1" />
+            สถาปัตยกรรมคอมพิวเตอร์ (Computer Architecture)</label
+          >
+          <label
+            ><input type="checkbox" name="knowledge2" value="knowledge2" />
+            ระบบปฏิบัติการ (Operating Systems)</label
+          >
+          <label
+            ><input type="checkbox" name="knowledge3" value="knowledge3" />
+            การพัฒนาซอฟต์แวร์ (Software Development) (IoT)</label
+          >
+          <label
+            ><input type="checkbox" name="knowledge4" value="knowledge4" />
+            ระบบฐานข้อมูล (Database Systems)</label
+          >
+          <label
+            ><input type="checkbox" name="knowledge5" value="knowledge5" />
+            เครือข่ายคอมพิวเตอร์ (Computer Networks)</label
+          >
+          <label
+            ><input type="checkbox" name="knowledge6" value="knowledge6" />
+            ความมั่นคงปลอดภัยทางไซเบอร์ (Cyber Security)</label
+          >
+          <label
+            ><input type="checkbox" name="knowledge7" value="knowledge7" />
+            การเรียนรู้ของเครื่องและปัญญาประดิษฐ์ (Machine Learning and Artificial Intelligence)</label
+          >
+          <label
+            ><input type="checkbox" name="knowledge8" value="knowledge8" />
+          ระบบฝังตัว (Embedded Systems)</label
+          >
+          <label
+            ><input type="checkbox" name="knowledge9" value="knowledge9" />
+            ทฤษฎีข้อมูลและการประมวลผลสัญญาณ (Information Theory and Signal Processing)</label
+          >
+          <label
+            ><input type="checkbox" name="knowledge10" value="knowledge10" />
+            คณิตศาสตร์และสถิติ (Mathematics and Statistics)</label
+          >
+          <label
+            ><input type="checkbox" name="knowledge11" value="knowledge11" />
+            หลักการวิศวกรรม (Engineering Principles)</label
+          >
+          <label
+            ><input type="checkbox" name="knowledge12" value="knowledge12" />
+            การประมวลผลบนระบบคลาวด์ (Cloud Computing)</label
+          >
+<label>
+  <input type="checkbox" id="knowledgeOther" name="knowledge13" value="อื่น ๆ (โปรดระบุ)" />
+  อื่น ๆ (โปรดระบุ)
+</label>
+<div style="margin-top: 8px">
+  <input type="text" id="knowledgeOtherText" name="knowledge14" placeholder="ถ้าอื่น ๆ โปรดระบุ" style="display:none;" />
+</div>
+</div>
+</div>
+
+<script>
+const knowledgeOtherCheckbox = document.getElementById('knowledgeOther');
+const knowledgeOtherInput = document.getElementById('knowledgeOtherText');
+
+function hideKnowledgeOther() {
+  knowledgeOtherInput.style.display = 'none';
+  knowledgeOtherInput.value = '';
+  knowledgeOtherInput.required = false;
+}
+
+// รีเซ็ตเมื่อโหลดหน้า
+window.addEventListener('pageshow', () => {
+  knowledgeOtherCheckbox.checked = false;
+  hideKnowledgeOther();
+});
+
+// แสดง/ซ่อน input ตาม checkbox
+knowledgeOtherCheckbox.addEventListener('change', () => {
+  if(knowledgeOtherCheckbox.checked){
+    knowledgeOtherInput.style.display = 'block';
+    knowledgeOtherInput.required = true;
+    knowledgeOtherInput.focus();
+  } else {
+    hideKnowledgeOther();
+  }
+});
+</script>
+
+</div>
+      <!-- ตอนที่ 4 -->
+      <div class="section">
+        <h3>ตอนที่ 4: ข้อคิดเห็นหรือข้อเสนอแนะเพิ่มเติม</h3>
+        <textarea
+          name="comments"
+          placeholder="โปรดพิมพ์ข้อคิดเห็นหรือข้อเสนอแนะเพิ่มเติมที่นี่..."
+        ></textarea>
+      </div>
+
+      <button class="submit-btn" type="submit">ส่งแบบสอบถาม</button>
+
+    <script>
+function toggleJobType(enable) {
+    const jobOptions = document.querySelectorAll(
+      'input[name="job_type"], input[name="job_type_other"]'
+    );
+    jobOptions.forEach((el) => {
+      el.disabled = !enable;
+      if (!enable) {
+        if (el.type === "radio") el.checked = false;
+        if (el.type === "text") el.value = "";
+      }
+    });
+}
+
+function handleSubmit(e) {
+    e.preventDefault();
+    const formData = new FormData(document.getElementById('surveyForm'));
+    
+    fetch('aluPost.php', {
+        method: 'POST',
+        body: formData
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+
+            window.location.href = "window.html";
+        } else {
+            alert('เกิดข้อผิดพลาด: ' + data.message);
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        alert('เกิดข้อผิดพลาดในการส่งข้อมูล');
+    });
+}
+
+    </script>
+    </form>
+  </body>
+</html>
