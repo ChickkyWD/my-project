@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>แบบสอบถามความพึงพอใจของนักเรียนนักศึกษา - วิศวกรรมคอมพิวเตอร์</title>
+    <link rel="stylesheet" href="survey.css">
+<style>
+  @media (max-width: 480px) {
+  table {
+    font-size: 0.4rem; 
+  }
+  table th, table td {
+    padding: 2px 2px; 
+  }
+}
+</style>
+</head>
+<body>
+<form id="surveyForm" class="container" action="stuPost.php" accept-charset="UTF-8" method="POST">
+   
+  <header>
+      <h1>แบบสอบถามความต้องการ/ความคาดหวัง</h1>
+      <h3>หลักสูตร วศ.บ.วิศวกรรมคอมพิวเตอร์ มทร.ล้านนา ตาก</h3>
+      <p>
+        <b>คำชี้แจง: </b><br>
+        แบบสอบถามนี้จัดทำขึ้นเพื่อประเมินความพึงพอใจของผู้มีส่วนได้ส่วนเสียต่อการพัฒนาคุณภาพของหลักสูตร
+        วิศวกรรมคอมพิวเตอร์ข้อมูลที่ได้จะถูกนำไปใช้เพื่อปรับปรุงและพัฒนาหลักสูตรให้มีคุณภาพยิ่งขึ้น
+        กรุณาตอบคำถามตามความเป็นจริง
+      </p>
+    </header>
+
+    <div class="section">
+    <div style="margin-top: 12px">
+      <h3>ตอนที่ 1: ข้อมูลทั่วไปของผู้ตอบแบบสอบถาม</h3>
+      <div style="margin-top: 12px">
+      <div>1. เพศ: </div>
+        <input type="radio" name="gender" value="ชาย"required> ชาย
+        <input type="radio" name="gender" value="หญิง"> หญิง
+      </div>
+      <div style="margin-top: 12px">
+      <div>2. วุฒิการศึกษาเดิม:</div>
+        <select name="education"required>
+          <option value=""disabled selected>-- โปรดเลือก --</option>
+          <option value="ปวช.">ปวช.</option>
+          <option value="ปวส.">ปวส.</option>
+          <option value="ม.6">ม.6</option>
+        </select>
+      </div>
+      <div style="margin-top: 12px">
+      <div>3. โรงเรียน/สถาบันการศึกษาเดิม:</div>
+        <input type="text" name="school"required>
+      </div>
+      <div style="margin-top: 12px">
+
+<div>
+  <label for="province">4. จังหวัด:</label>
+  <input list="provinceList" id="province" name="province" required>
+  <datalist id="provinceList">
+    <option value="กรุงเทพมหานคร">
+    <option value="กระบี่">
+    <option value="กาญจนบุรี">
+    <option value="กาฬสินธุ์">
+    <option value="กำแพงเพชร">
+    <option value="ขอนแก่น">
+    <option value="จันทบุรี">
+    <option value="ฉะเชิงเทรา">
+    <option value="ชลบุรี">
+    <option value="ชัยนาท">
+    <option value="ชัยภูมิ">
+    <option value="ชุมพร">
+    <option value="เชียงราย">
+    <option value="เชียงใหม่">
+    <option value="ตรัง">
+    <option value="ตราด">
+    <option value="ตาก">
+    <option value="นครนายก">
+    <option value="นครปฐม">
+    <option value="นครพนม">
+    <option value="นครราชสีมา">
+    <option value="นครศรีธรรมราช">
+    <option value="นครสวรรค์">
+    <option value="นนทบุรี">
+    <option value="นราธิวาส">
+    <option value="น่าน">
+    <option value="บึงกาฬ">
+    <option value="บุรีรัมย์">
+    <option value="ปทุมธานี">
+    <option value="ประจวบคีรีขันธ์">
+    <option value="ปราจีนบุรี">
+    <option value="ปัตตานี">
+    <option value="พระนครศรีอยุธยา">
+    <option value="พังงา">
+    <option value="พัทลุง">
+    <option value="พิจิตร">
+    <option value="พิษณุโลก">
+    <option value="เพชรบุรี">
+    <option value="เพชรบูรณ์">
+    <option value="แพร่">
+    <option value="ภูเก็ต">
+    <option value="มหาสารคาม">
+    <option value="มุกดาหาร">
+    <option value="แม่ฮ่องสอน">
+    <option value="ยโสธร">
+    <option value="ยะลา">
+    <option value="ร้อยเอ็ด">
+    <option value="ระนอง">
+    <option value="ระยอง">
+    <option value="ราชบุรี">
+    <option value="ลพบุรี">
+    <option value="ลำปาง">
+    <option value="ลำพูน">
+    <option value="ศรีสะเกษ">
+    <option value="สกลนคร">
+    <option value="สงขลา">
+    <option value="สตูล">
+    <option value="สมุทรปราการ">
+    <option value="สมุทรสงคราม">
+    <option value="สมุทรสาคร">
+    <option value="สระแก้ว">
+    <option value="สระบุรี">
+    <option value="สิงห์บุรี">
+    <option value="สุโขทัย">
+    <option value="สุพรรณบุรี">
+    <option value="สุราษฎร์ธานี">
+    <option value="สุรินทร์">
+    <option value="หนองคาย">
+    <option value="หนองบัวลำภู">
+    <option value="อ่างทอง">
+    <option value="อำนาจเจริญ">
+    <option value="อุดรธานี">
+    <option value="อุตรดิตถ์">
+    <option value="อุทัยธานี">
+    <option value="อุบลราชธานี">
+  </datalist>
+</div>
+
+    </div>
+    </div>
+    </div>
+    </div>
+
+    <!-- ตอนที่ 2 -->
+    <div class="section">
+      <div style="margin-top: 12px">
+
+      <h3>ตอนที่ 2: ความพึงพอใจและความคาดหวัง</h3>
+      <div class="table-wrapper" style="margin-top: 12px">
+
+      <!-- ปัจจัยที่มีผลต่อการเลือกเรียน -->
+      <h4>ปัจจัยที่มีผลต่อการเลือกเรียนหลักสูตร</h4>
+      <table>
+        <tr>
+            <th rowspan="2">หัวข้อ</th>
+            <th colspan="5">ระดับความคิดเห็น</th>
+        </tr>
+        <tr>
+            <th>มากที่สุด</th>
+            <th>มาก</th>
+            <th>ปานกลาง</th>
+            <th>น้อย</th>
+            <th>น้อยที่สุด</th>
+        </tr>
+        <tr><td>ชื่อเสียงของมหาวิทยาลัย</td><td><input type="radio" name="reputation" value="5"required></td><td><input type="radio" name="reputation" value="4"></td><td><input type="radio" name="reputation" value="3"></td><td><input type="radio" name="reputation" value="2"></td><td><input type="radio" name="reputation" value="1"></td></tr>
+        <tr><td>ที่ตั้งของมหาวิทยาลัย</td><td><input type="radio" name="locationU" value="5"required></td><td><input type="radio" name="locationU" value="4"></td><td><input type="radio" name="locationU" value="3"></td><td><input type="radio" name="locationU" value="2"></td><td><input type="radio" name="locationU" value="1"></td></tr>
+        <tr><td>การประชาสัมพันธ์จากมหาวิทยาลัย/คณะ/หลักสูตร</td><td><input type="radio" name="promotion" value="5"required></td><td><input type="radio" name="promotion" value="4"></td><td><input type="radio" name="promotion" value="3"></td><td><input type="radio" name="promotion" value="2"></td><td><input type="radio" name="promotion" value="1"></td></tr>
+        <tr><td>หลักสูตรมีความทันสมัย</td><td><input type="radio" name="modern" value="5"required></td><td><input type="radio" name="modern" value="4"></td><td><input type="radio" name="modern" value="3"></td><td><input type="radio" name="modern" value="2"></td><td><input type="radio" name="modern" value="1"></td></tr>
+        <tr><td>การจัดการเรียนการสอนได้มาตรฐาน</td><td><input type="radio" name="teaching_quality" value="5"required></td><td><input type="radio" name="teaching_quality" value="4"></td><td><input type="radio" name="teaching_quality" value="3"></td><td><input type="radio" name="teaching_quality" value="2"></td><td><input type="radio" name="teaching_quality" value="1"></td></tr>
+        <tr><td>จำนวนผู้สำเร็จการศึกษาได้งานทำสูง</td><td><input type="radio" name="employment_rate" value="5"required></td><td><input type="radio" name="employment_rate" value="4"></td><td><input type="radio" name="employment_rate" value="3"></td><td><input type="radio" name="employment_rate" value="2"></td><td><input type="radio" name="employment_rate" value="1"></td></tr>
+        <tr><td>ค่าใช้จ่ายในการศึกษามีความเหมาะสม</td><td><input type="radio" name="cost" value="5"required></td><td><input type="radio" name="cost" value="4"></td><td><input type="radio" name="cost" value="3"></td><td><input type="radio" name="cost" value="2"></td><td><input type="radio" name="cost" value="1"></td></tr>
+        <tr><td>การให้โควตา</td><td><input type="radio" name="quota" value="5"required></td><td><input type="radio" name="quota" value="4"></td><td><input type="radio" name="quota" value="3"></td><td><input type="radio" name="quota" value="2"></td><td><input type="radio" name="quota" value="1"></td></tr>
+        <tr><td>มีบุคคลที่ประทับใจ (Idol) เป็นศิษย์เก่า</td><td><input type="radio" name="idol" value="5"required></td><td><input type="radio" name="idol" value="4"></td><td><input type="radio" name="idol" value="3"></td><td><input type="radio" name="idol" value="2"></td><td><input type="radio" name="idol" value="1"></td></tr>
+        <tr><td>ได้รับคำแนะนำจากผู้ปกครอง/เพื่อน/รุ่นพี่/ครูแนะแนว</td><td><input type="radio" name="advice" value="5"required></td><td><input type="radio" name="advice" value="4"></td><td><input type="radio" name="advice" value="3"></td><td><input type="radio" name="advice" value="2"></td><td><input type="radio" name="advice" value="1"></td></tr>
+      </table>
+     </div>
+     </div> 
+      <div style="margin-top: 12px">
+      <!-- ความคาดหวังที่มีต่อหลักสูตร -->
+      <h4>ความคาดหวังที่มีต่อหลักสูตร</h4>
+      <div class="table-wrapper" style="margin-top: 12px">
+
+      <table>
+        <tr>
+            <th rowspan="2">หัวข้อ</th>
+            <th colspan="5">ระดับความคิดเห็น</th>
+        </tr>
+        <tr>
+            <th>มากที่สุด</th>
+            <th>มาก</th>
+            <th>ปานกลาง</th>
+            <th>น้อย</th>
+            <th>น้อยที่สุด</th>
+        </tr>
+
+        <tr><td>สอดคล้องกับตลาดแรงงาน</td><td><input type="radio" name="job_market" value="5"required></td><td><input type="radio" name="job_market" value="4"></td><td><input type="radio" name="job_market" value="3"></td><td><input type="radio" name="job_market" value="2"></td><td><input type="radio" name="job_market" value="1"></td></tr>
+        <tr><td>มีกิจกรรมเสริมหลักสูตรฯ ที่เป็นประโยชน์</td><td><input type="radio" name="extra_activities" value="5"required></td><td><input type="radio" name="extra_activities" value="4"></td><td><input type="radio" name="extra_activities" value="3"></td><td><input type="radio" name="extra_activities" value="2"></td><td><input type="radio" name="extra_activities" value="1"></td></tr>
+        <tr><td>มีกิจกรรมส่งเสริมคุณธรรม จริยธรรม และทักษะ</td><td><input type="radio" name="ethics" value="5"required></td><td><input type="radio" name="ethics" value="4"></td><td><input type="radio" name="ethics" value="3"></td><td><input type="radio" name="ethics" value="2"></td><td><input type="radio" name="ethics" value="1"></td></tr>
+      </table>
+</div>
+</div>
+      <div style="margin-top: 12px">
+      <!-- ความคาดหวังที่มีต่ออาจารย์ -->
+      <h4>ความคาดหวังที่มีต่ออาจารย์ผู้สอน</h4>
+      <div class="table-wrapper" style="margin-top: 12px">
+
+      <table>
+      <tr>
+            <th rowspan="2">หัวข้อ</th>
+            <th colspan="5">ระดับความคิดเห็น</th>
+        </tr>
+        <tr>
+            <th>มากที่สุด</th>
+            <th>มาก</th>
+            <th>ปานกลาง</th>
+            <th>น้อย</th>
+            <th>น้อยที่สุด</th>
+        </tr>
+
+        <tr><td>อาจารย์มีประสบการณ์และความรู้</td><td><input type="radio" name="teacher_experience" value="5"required></td><td><input type="radio" name="teacher_experience" value="4"></td><td><input type="radio" name="teacher_experience" value="3"></td><td><input type="radio" name="teacher_experience" value="2"></td><td><input type="radio" name="teacher_experience" value="1"></td></tr>
+        <tr><td>ถ่ายทอดความรู้และใช้สื่อการสอนได้เหมาะสม</td><td><input type="radio" name="teaching_tools" value="5"required></td><td><input type="radio" name="teaching_tools" value="4"></td><td><input type="radio" name="teaching_tools" value="3"></td><td><input type="radio" name="teaching_tools" value="2"></td><td><input type="radio" name="teaching_tools" value="1"></td></tr>
+        <tr><td>เน้นการเรียนการสอนเชิงปฏิบัติจริง</td><td><input type="radio" name="hands_on" value="5"required></td><td><input type="radio" name="hands_on" value="4"></td><td><input type="radio" name="hands_on" value="3"></td><td><input type="radio" name="hands_on" value="2"></td><td><input type="radio" name="hands_on" value="1"></td></tr>
+      </table>
+      </div>
+      </div>
+      <div style="margin-top: 12px">
+      <!-- ความคาดหวังต่อบริการ -->
+      <h4>ความคาดหวังต่อการให้บริการทางการศึกษา</h4>
+      <div class="table-wrapper" style="margin-top: 12px">
+
+      <table>
+        <tr>
+            <th rowspan="2">หัวข้อ</th>
+            <th colspan="5">ระดับความคิดเห็น</th>
+        </tr>
+        <tr>
+            <th>มากที่สุด</th>
+            <th>มาก</th>
+            <th>ปานกลาง</th>
+            <th>น้อย</th>
+            <th>น้อยที่สุด</th>
+        </tr>
+
+        <tr><td>มีอาคารเรียน/ห้องเรียน/ห้องปฏิบัติการเพียงพอ</td><td><input type="radio" name="facility" value="5"required></td><td><input type="radio" name="facility" value="4"></td><td><input type="radio" name="facility" value="3"></td><td><input type="radio" name="facility" value="2"></td><td><input type="radio" name="facility" value="1"></td></tr>
+        <tr><td>สิ่งแวดล้อมเหมาะสมต่อการเรียนรู้</td><td><input type="radio" name="environment" value="5"required></td><td><input type="radio" name="environment" value="4"></td><td><input type="radio" name="environment" value="3"></td><td><input type="radio" name="environment" value="2"></td><td><input type="radio" name="environment" value="1"></td></tr>
+        <tr><td>มีเครื่องคอมพิวเตอร์เพียงพอและมีประสิทธิภาพ</td><td><input type="radio" name="computers" value="5"required></td><td><input type="radio" name="computers" value="4"></td><td><input type="radio" name="computers" value="3"></td><td><input type="radio" name="computers" value="2"></td><td><input type="radio" name="computers" value="1"></td></tr>
+        <tr><td>ระบบเครือข่ายอินเทอร์เน็ต/WiFi เพียงพอ</td><td><input type="radio" name="internet" value="5"required></td><td><input type="radio" name="internet" value="4"></td><td><input type="radio" name="internet" value="3"></td><td><input type="radio" name="internet" value="2"></td><td><input type="radio" name="internet" value="1"></td></tr>
+        <tr><td>ความทันสมัยของอุปกรณ์ห้องปฏิบัติการ</td><td><input type="radio" name="lab_equipment" value="5"required></td><td><input type="radio" name="lab_equipment" value="4"></td><td><input type="radio" name="lab_equipment" value="3"></td><td><input type="radio" name="lab_equipment" value="2"></td><td><input type="radio" name="lab_equipment" value="1"></td></tr>
+      </table>
+      </div>
+      </div>
+      <div style="margin-top: 12px">
+      <!-- ความคาดหวังด้านทักษะ -->
+      <h4>ความคาดหวังด้านทักษะที่จะได้รับ</h4>
+      <div class="table-wrapper" style="margin-top: 12px">
+
+      <table>
+        <tr>
+            <th rowspan="2">หัวข้อ</th>
+            <th colspan="5">ระดับความคิดเห็น</th>
+        </tr>
+        <tr>
+            <th>มากที่สุด</th>
+            <th>มาก</th>
+            <th>ปานกลาง</th>
+            <th>น้อย</th>
+            <th>น้อยที่สุด</th>
+        </tr>
+        <tr><td>การเขียนโปรแกรม</td><td><input type="radio" name="programming" value="5"required></td><td><input type="radio" name="programming" value="4"></td><td><input type="radio" name="programming" value="3"></td><td><input type="radio" name="programming" value="2"></td><td><input type="radio" name="programming" value="1"></td></tr>
+        <tr><td>ปัญญาประดิษฐ์และการเรียนรู้ของเครื่อง (AI/ML)</td><td><input type="radio" name="ai" value="5"required></td><td><input type="radio" name="ai" value="4"></td><td><input type="radio" name="ai" value="3"></td><td><input type="radio" name="ai" value="2"></td><td><input type="radio" name="ai" value="1"></td></tr>
+        <tr><td>วิทยาการข้อมูลและการวิเคราะห์ข้อมูล</td><td><input type="radio" name="data_science" value="5"required></td><td><input type="radio" name="data_science" value="4"></td><td><input type="radio" name="data_science" value="3"></td><td><input type="radio" name="data_science" value="2"></td><td><input type="radio" name="data_science" value="1"></td></tr>
+        <tr><td>การสร้างและดูแลระบบเครือข่ายคอมพิวเตอร์</td><td><input type="radio" name="network" value="5"required></td><td><input type="radio" name="network" value="4"></td><td><input type="radio" name="network" value="3"></td><td><input type="radio" name="network" value="2"></td><td><input type="radio" name="network" value="1"></td></tr>
+        <tr><td>การพัฒนาและควบคุมอุปกรณ์ IoT</td><td><input type="radio" name="iot" value="5"required></td><td><input type="radio" name="iot" value="4"></td><td><input type="radio" name="iot" value="3"></td><td><input type="radio" name="iot" value="2"></td><td><input type="radio" name="iot" value="1"></td></tr>
+        <tr><td>การแก้ปัญหาอย่างเป็นระบบ</td><td><input type="radio" name="problem_solving" value="5"required></td><td><input type="radio" name="problem_solving" value="4"></td><td><input type="radio" name="problem_solving" value="3"></td><td><input type="radio" name="problem_solving" value="2"></td><td><input type="radio" name="problem_solving" value="1"></td></tr>
+        <tr><td>การทำงานเป็นทีม</td><td><input type="radio" name="teamwork" value="5"required></td><td><input type="radio" name="teamwork" value="4"></td><td><input type="radio" name="teamwork" value="3"></td><td><input type="radio" name="teamwork" value="2"></td><td><input type="radio" name="teamwork" value="1"></td></tr>
+        <tr><td>การสื่อสารและการนำเสนอ</td><td><input type="radio" name="communication" value="5"required></td><td><input type="radio" name="communication" value="4"></td><td><input type="radio" name="communication" value="3"></td><td><input type="radio" name="communication" value="2"></td><td><input type="radio" name="communication" value="1"></td></tr>
+      </table>
+      </div>
+      </div>
+      
+      <div style="margin-top: 12px">
+      <!-- ความคาดหวังด้านการศึกษาต่อ -->
+      <h4>ความคาดหวังด้านการศึกษาต่อ/ได้งานทำ</h4>
+      <div class="table-wrapper" style="margin-top: 12px">
+
+      <table>
+                <tr>
+            <th rowspan="2">หัวข้อ</th>
+            <th colspan="5">ระดับความคิดเห็น</th>
+        </tr>
+        <tr>
+            <th>มากที่สุด</th>
+            <th>มาก</th>
+            <th>ปานกลาง</th>
+            <th>น้อย</th>
+            <th>น้อยที่สุด</th>
+        </tr>
+
+        <tr><td>ต้องการศึกษาต่อในระดับที่สูงขึ้น</td><td><input type="radio" name="higher_study" value="5"required></td><td><input type="radio" name="higher_study" value="4"></td><td><input type="radio" name="higher_study" value="3"></td><td><input type="radio" name="higher_study" value="2"></td><td><input type="radio" name="higher_study" value="1"></td></tr>
+        <tr><td>ต้องการทำงานในหน่วยงานของรัฐ</td><td><input type="radio" name="government" value="5"required></td><td><input type="radio" name="government" value="4"></td><td><input type="radio" name="government" value="3"></td><td><input type="radio" name="government" value="2"></td><td><input type="radio" name="government" value="1"></td></tr>
+        <tr><td>ต้องการทำงานในหน่วยงานของเอกชน</td><td><input type="radio" name="private_sector" value="5"required></td><td><input type="radio" name="private_sector" value="4"></td><td><input type="radio" name="private_sector" value="3"></td><td><input type="radio" name="private_sector" value="2"></td><td><input type="radio" name="private_sector" value="1"></td></tr>
+      </table>
+      </div>
+      </div>
+      </div>
+      <div style="margin-top: 12px">
+    <!-- ตอนที่ 3 -->
+    <div class="section">
+      <h3>ตอนที่ 3: ความคาดหวังเพิ่มเติมนอกเหนือจากที่ปรากฏ</h3>
+          <textarea
+          name="suggestions"
+          placeholder="โปรดพิมพ์ข้อคิดเห็นหรือข้อเสนอแนะเพิ่มเติมที่นี่..."
+        ></textarea>
+    </div>
+      </div>
+    
+  <div style="margin-top: 12px">
+
+  <button class="submit-btn" type="submit">ส่งแบบสอบถาม</button>
+      </div>
+      </div>
+</form>
+<script>
+function toggleJobType(enable) {
+    const jobOptions = document.querySelectorAll(
+      'input[name="job_type"], input[name="job_type_other"]'
+    );
+    jobOptions.forEach((el) => {
+      el.disabled = !enable;
+      if (!enable) {
+        if (el.type === "radio") el.checked = false;
+        if (el.type === "text") el.value = "";
+      }
+    });
+}
+
+function handleSubmit(e) {
+    e.preventDefault();
+    const formData = new FormData(document.getElementById('surveyForm'));
+    
+    fetch('aluPost.php', {
+        method: 'POST',
+        body: formData
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            // ถ้าต้องการแสดงข้อความก่อน redirect
+            // document.getElementById("surveyForm").style.display = "none";
+            // document.getElementById("thanksMessage").style.display = "block";
+
+            // หรือ redirect ไปหน้า window.html เลย
+            window.location.href = "window.html";
+        } else {
+            alert('เกิดข้อผิดพลาด: ' + data.message);
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        alert('เกิดข้อผิดพลาดในการส่งข้อมูล');
+    });
+}
+
+    </script>
+  </body>
+</html>

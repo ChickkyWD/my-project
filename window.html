@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>บันทึกข้อมูลสำเร็จ - วิศวกรรมคอมพิวเตอร์</title>
+
+<style>
+    :root {
+      --brown-dark: #4b2e1f;
+      --brown: #6f482f;
+      --orange: #b45f06;
+      --gold: #d6a756;
+      --bg: #fdf7f0;
+      --card: #fff7ed;
+    }
+
+    body {
+      font-family: "Tahoma", "Sarabun", sans-serif;
+      background: linear-gradient(135deg, #fdf7f0, #f7e6d5);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .outer-box {
+      background: rgba(255, 255, 255, 0.6);
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+      backdrop-filter: blur(12px); 
+    }
+
+    .inner-box {
+      background: var(--card);
+      padding: 25px;
+      border-radius: 16px;
+      border: 2px solid var(--gold);
+      text-align: center;
+      box-shadow: inset 0 2px 6px rgba(0,0,0,0.08);
+    }
+
+    h1 {
+      margin: 0 0 15px;
+      color: var(--brown-dark);
+      font-size: 28px;
+      letter-spacing: 1px;
+    }
+
+    h3 {
+      margin: 0 0 25px;
+      color: var(--brown);
+      font-weight: normal;
+      line-height: 1.6;
+      font-size: 18px;
+    }
+
+    .section {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;            
+      justify-content: center;
+      margin-bottom: 25px;
+    }
+
+    .window-btn {
+      flex: 1 1 200px;
+      max-width: 250px;
+      background: linear-gradient(135deg, var(--orange), var(--brown));
+      color: #fff;
+      border: none;
+      padding: 50px 20px;
+      border-radius: 16px;
+      cursor: pointer;
+      font-size: 16px;
+      text-align: center;
+      font-weight: bold;
+      letter-spacing: 0.5px;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    .window-btn:hover {
+      background: linear-gradient(135deg, var(--brown), var(--orange));
+      transform: translateY(-4px) scale(1.05);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+    }
+
+    .window1-btn {
+      flex: 1 1 150px;
+      max-width: 250px;
+      background: linear-gradient(135deg, var(--brown-dark), var(--brown));
+      color: #fff;
+      border: none;
+      padding: 20px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: bold;
+      text-align: center;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    .window1-btn:hover {
+      background: linear-gradient(135deg, var(--brown), var(--brown-dark));
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: 0 8px 18px rgba(0,0,0,0.25);
+    }
+    .button:active {
+    transform: scale(0.95);
+    }
+    .tick {
+    display: inline-block;
+    width: 30px;
+    height: 30px;
+    border: 2px solid green;
+    border-radius: 50%;
+    position: relative;
+    margin-right: 10px;
+    }
+
+    .tick::after {
+    content: '';
+    position: absolute;
+    width: 6px;
+    height: 12px;
+    border-right: 2px solid green;
+    border-bottom: 2px solid green;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(45deg); 
+    }
+    </style>
+</head>
+<body>
+    <div class="inner-box">
+      <header>
+        <h1><span class="tick"></span>บันทึกข้อมูลสำเร็จ</h1>
+        <h3>
+          ขอขอบคุณท่านที่สละเวลาในการตอบแบบสอบถามนี้
+          ความคิดเห็นของท่านมีคุณค่าอย่างยิ่งในการพัฒนาหลักสูตรวิศวกรรมศาสตรบัณฑิต
+          สาขาวิชาวิศวกรรมคอมพิวเตอร์
+        </h3>
+      </header>
+
+      <div class="section">
+        <button class="window-btn" onclick="goPage('stuTerminal.php')" type="botton">สรุปผลนักเรียน/นักศึกษา</button>
+        <button class="window-btn" onclick="goPage('entTerminal.php')" type="botton">สรุปผลสถานประกอบการ</button>
+        <button class="window-btn" onclick="goPage('alumniTerminal.php')" type="botton">สรุปผลศิษย์เก่า</button>
+        <button class="window-btn" onclick="goPage('terminal.php')" type="botton">สรุปผลรวม</button>
+      </div>
+      
+      <div class="section">
+      <button class="window1-btn" onclick="goPage('index.html')" type="button">หน้าแรก</button>
+      </div>
+      
+    <script>
+        function goPage(url) {
+        const btn = event.currentTarget;
+        btn.style.transform = 'scale(1.1)';
+        setTimeout(() => {
+            window.location.href = url;
+        }, 150);
+        }
+    </script>
+    </body>
+</html>
